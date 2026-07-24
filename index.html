@@ -16,15 +16,10 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbx4Czfs191tOLkg21Wyu1XL7nzCznjyBYT9wNIMywXzp_iVwmDAVyP95K5S6ON-07GR/exec';
 
     const manifest = {
-      name: "Workout Tracker",
-      short_name: "Workout Tracker",
-      description: "Workout Tracker",
+      name: "Workout Tracker", short_name: "Workout Tracker", description: "Workout Tracker",
       start_url: "https://a17vanslycke.github.io/workout/index.html",
       scope: "https://a17vanslycke.github.io/workout/",
-      display: "standalone",
-      background_color: "#0a0a0a",
-      theme_color: "#0a0a0a",
-      orientation: "portrait",
+      display: "standalone", background_color: "#0a0a0a", theme_color: "#0a0a0a", orientation: "portrait",
       icons: [
         { src: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0iIzQ3Q0ZGRiIvPgogIDxnIGZpbGw9IiMwYTBhMGEiPgogICAgPHJlY3QgeD0iOCIgeT0iNTYiIHdpZHRoPSIxMDQiIGhlaWdodD0iOCIgcng9IjQiLz4KICAgIDxyZWN0IHg9IjE4IiB5PSIzNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ4IiByeD0iNCIvPgogICAgPHJlY3QgeD0iMzIiIHk9IjQ0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjMiLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0NCIgd2lkdGg9IjgiIGhlaWdodD0iMzIiIHJ4PSIzIi8+CiAgICA8cmVjdCB4PSI5MCIgeT0iMzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0OCIgcng9IjQiLz4KICAgIDxyZWN0IHg9IjQyIiB5PSI1MiIgd2lkdGg9IjYiIGhlaWdodD0iMTYiIHJ4PSIyIi8+CiAgICA8cmVjdCB4PSI3MiIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjE2IiByeD0iMiIvPgogIDwvZz4KPC9zdmc+", sizes: "192x192", type: "image/svg+xml" },
         { src: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0iIzQ3Q0ZGRiIvPgogIDxnIGZpbGw9IiMwYTBhMGEiPgogICAgPHJlY3QgeD0iOCIgeT0iNTYiIHdpZHRoPSIxMDQiIGhlaWdodD0iOCIgcng9IjQiLz4KICAgIDxyZWN0IHg9IjE4IiB5PSIzNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ4IiByeD0iNCIvPgogICAgPHJlY3QgeD0iMzIiIHk9IjQ0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjMiLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0NCIgd2lkdGg9IjgiIGhlaWdodD0iMzIiIHJ4PSIzIi8+CiAgICA8cmVjdCB4PSI5MCIgeT0iMzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0OCIgcng9IjQiLz4KICAgIDxyZWN0IHg9IjQyIiB5PSI1MiIgd2lkdGg9IjYiIGhlaWdodD0iMTYiIHJ4PSIyIi8+CiAgICA8cmVjdCB4PSI3MiIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjE2IiByeD0iMiIvPgogIDwvZz4KPC9zdmc+", sizes: "512x512", type: "image/svg+xml" }
@@ -37,12 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0a0a0a; color: #e8e8e8;
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh; padding: 28px 16px 80px;
-      max-width: 600px; margin: 0 auto;
-    }
+    body { background: #0a0a0a; color: #e8e8e8; font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 28px 16px 80px; max-width: 600px; margin: 0 auto; }
     .header { margin-bottom: 28px; }
     .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     h1 { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: #fff; letter-spacing: 4px; line-height: 1; }
@@ -52,13 +42,11 @@
     .save-status.syncing { color: #47CFFF; }
     .save-status.error { color: #FF6B47; }
     .rainbow-bar { height: 1px; background: linear-gradient(90deg, #E8FF47, #47CFFF, #FF6B47); margin-top: 18px; opacity: 0.3; border-radius: 1px; }
-
     .day-section { margin-bottom: 28px; }
     .day-header { padding: 14px 16px 12px; border-radius: 12px 12px 0 0; border: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .day-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; line-height: 1; }
     .day-label { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: rgba(255,255,255,0.2); letter-spacing: 3px; }
     .day-subtitle { font-size: 11px; color: rgba(255,255,255,0.3); margin-left: auto; }
-
     .exercise-card { background: #111; border: 1px solid rgba(255,255,255,0.08); border-top: none; padding: 14px 16px; }
     .exercise-card.last { border-radius: 0 0 12px 12px; }
     .ex-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -67,42 +55,34 @@
     .ex-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
     .sets-badge { font-family: monospace; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
     .reps-badge { font-family: monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.06); color: #888; }
-
     .weight-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .weight-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; width: 48px; }
+    .total-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; }
     .weight-input { width: 72px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #555; font-family: monospace; font-size: 14px; padding: 5px 8px; text-align: center; outline: none; transition: all 0.15s; -moz-appearance: textfield; }
     .weight-input::-webkit-outer-spin-button, .weight-input::-webkit-inner-spin-button { -webkit-appearance: none; }
     .total-badge { font-family: monospace; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
     .total-dash { font-family: monospace; font-size: 12px; color: #2a2a2a; }
-    .total-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; }
-
     .timer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .timer-btn { font-family: monospace; font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: #555; cursor: pointer; transition: all 0.15s; white-space: nowrap; letter-spacing: 0.3px; }
     .timer-btn.active { border-color: currentColor; }
     .set-counter-btn { font-weight: 700; font-size: 12px; padding: 5px 12px; }
-
+    .reps-target-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .reps-target-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; }
+    .reps-target-input { width: 56px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #555; font-family: monospace; font-size: 13px; padding: 4px 6px; text-align: center; outline: none; transition: all 0.15s; -moz-appearance: textfield; }
+    .reps-target-input::-webkit-outer-spin-button, .reps-target-input::-webkit-inner-spin-button { -webkit-appearance: none; }
     .plank-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .plank-set-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; width: 48px; }
     .plank-time-display { font-family: monospace; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 6px; min-width: 64px; text-align: center; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: #555; }
     .plank-time-display.has-time { color: #fff; }
     .stopwatch-btn { font-family: monospace; font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: #555; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
-    .stopwatch-btn.running { font-weight: 700; }
-
-    .reps-target-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .reps-target-label { font-size: 10px; color: #555; font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; }
-    .reps-target-input { width: 56px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #555; font-family: monospace; font-size: 13px; padding: 4px 6px; text-align: center; outline: none; transition: all 0.15s; -moz-appearance: textfield; }
-    .reps-target-input::-webkit-outer-spin-button, .reps-target-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-
     .between-row { display: flex; align-items: center; gap: 10px; padding: 7px 16px; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.08); border-top: none; }
     .between-label { font-family: monospace; font-size: 9px; color: #2a2a2a; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
     .between-line { flex: 1; height: 1px; background: rgba(255,255,255,0.04); }
-
     .footer { background: #111; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 16px 20px; font-size: 12px; color: #444; line-height: 2; margin-top: 4px; }
     .footer strong { color: #666; }
   </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-top">
     <div>
@@ -113,16 +93,13 @@
   </div>
   <div class="rainbow-bar"></div>
 </div>
-
 <div id="workout"></div>
-
 <div class="footer">
   <strong>Bar:</strong> 20 lbs estimated &middot; Smith bar exercises add bar to plates for Total &middot; cable/bodyweight shows weight only &nbsp;&nbsp;
   <strong>Sets:</strong> Tap the set counter each completed set &middot; rest timer fires automatically &middot; last set fires next exercise timer &nbsp;&nbsp;
   <strong>Planks:</strong> Tap stopwatch to time each set &middot; only saves if you beat your previous best &nbsp;&nbsp;
   <strong>Progression:</strong> Add weight when you hit the top of the rep range across all sets
 </div>
-
 <script>
 const BAR = 20;
 const STORAGE_KEY = 'mwf-weights-v1';
@@ -132,41 +109,40 @@ const COMPOUND = new Set([
   'Smith Machine Incline Press','Smith Machine Shrugs',
   'Smith Machine Bent-Over Row','Smith Machine Back Squat',
   'Smith Machine Romanian Deadlift','Smith Machine Reverse Lunge',
-  'LAT Pulldown','Cable Seated Row','One-Arm LAT Pulldown',
-  'Hanging Knee Raises'
+  'LAT Pulldown','Cable Seated Row','One-Arm LAT Pulldown','Hanging Knee Raises'
 ]);
 
 const WORKOUT = [
   {
-    day: 'Monday', label: 'PUSH', subtitle: 'Chest · Shoulders · Triceps · Core', accent: '#E8FF47',
-    exercises: [
-      { name: 'Smith Machine Bench Press',    sets: '4', reps: '6-10',       usesBar: true,  link: 'https://www.fitnessai.com/exercise/smith-machine-bench-press' },
-      { name: 'Smith Machine Overhead Press', sets: '3', reps: '8-10',       usesBar: true,  link: 'https://www.fitnessai.com/exercise/smith-machine-shoulder-press' },
-      { name: 'Smith Machine Incline Press',  sets: '3', reps: '8-12',       usesBar: true,  link: 'https://www.fitnessai.com/exercise/smith-machine-incline-bench-press' },
-      { name: 'Cable Straight-Bar Pushdown',  sets: '3', reps: '10-15',      usesBar: false, link: 'https://www.fitnessai.com/exercise/cable-push-down' },
-      { name: 'Smith Machine Shrugs',         sets: '3', reps: '12-15',      usesBar: true,  link: 'https://www.fitnessai.com/exercise/smith-machine-shrug' },
-      { name: 'Hanging Knee Raises',          sets: '3', reps: '15',         usesBar: false, type: 'reps_only', link: 'https://www.fitnessai.com/exercise/hanging-knee-tuck' },
+    day:'Monday', label:'PUSH', subtitle:'Chest · Shoulders · Triceps · Core', accent:'#E8FF47',
+    exercises:[
+      {name:'Smith Machine Bench Press',    sets:'4',reps:'6-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-bench-press'},
+      {name:'Smith Machine Overhead Press', sets:'3',reps:'8-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-shoulder-press'},
+      {name:'Smith Machine Incline Press',  sets:'3',reps:'8-12',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-incline-bench-press'},
+      {name:'Cable Straight-Bar Pushdown',  sets:'3',reps:'10-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-push-down'},
+      {name:'Smith Machine Shrugs',         sets:'3',reps:'12-15',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-shrug'},
+      {name:'Hanging Knee Raises',          sets:'3',reps:'15',        usesBar:false, type:'reps_only', link:'https://www.fitnessai.com/exercise/hanging-knee-raise'},
     ]
   },
   {
-    day: 'Wednesday', label: 'LEGS', subtitle: 'Quads · Hamstrings · Glutes · Core', accent: '#FF6B47',
-    exercises: [
-      { name: 'Smith Machine Back Squat',         sets: '4', reps: '6-10',       usesBar: true,  link: 'https://www.fitnessai.com/exercise/squat' },
-      { name: 'Smith Machine Romanian Deadlift',  sets: '3', reps: '10-12',      usesBar: true,  link: 'https://www.fitnessai.com/exercise/dumbbell-romanian-deadlift' },
-      { name: 'Smith Machine Reverse Lunge',      sets: '3', reps: '10 ea. leg', usesBar: true,  link: 'https://www.fitnessai.com/exercise/dumbbell-backwards-lunge' },
-      { name: 'Smith Machine Calf Raise',         sets: '3', reps: '15-20',      usesBar: true,  link: 'https://www.fitnessai.com/exercise/smith-machine-calf-raise' },
-      { name: 'Cable Crunch',                     sets: '3', reps: '12-15',      usesBar: false, link: 'https://www.fitnessai.com/exercise/cable-seated-crunch' },
+    day:'Wednesday', label:'LEGS', subtitle:'Quads · Hamstrings · Glutes · Core', accent:'#FF6B47',
+    exercises:[
+      {name:'Smith Machine Back Squat',        sets:'4',reps:'6-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/squat'},
+      {name:'Smith Machine Romanian Deadlift', sets:'3',reps:'10-12',     usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-romanian-deadlift'},
+      {name:'Smith Machine Reverse Lunge',     sets:'3',reps:'10 ea. leg',usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-backwards-lunge'},
+      {name:'Smith Machine Calf Raise',        sets:'3',reps:'15-20',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-calf-raise'},
+      {name:'Cable Crunch',                    sets:'3',reps:'12-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
     ]
   },
   {
-    day: 'Friday', label: 'PULL', subtitle: 'Back · Biceps · Core', accent: '#47CFFF',
-    exercises: [
-      { name: 'One-Arm LAT Pulldown',         sets: '3', reps: '10-12 ea.',  usesBar: false, link: 'https://www.fitnessai.com/exercise/one-arm-lat-pulldown' },
-      { name: 'LAT Pulldown',                 sets: '4', reps: '8-12',       usesBar: false, link: 'https://www.fitnessai.com/exercise/lat-pulldown' },
-      { name: 'Cable Seated Row',             sets: '3', reps: '10-12',      usesBar: false, link: 'https://www.fitnessai.com/exercise/cable-row-with-lat-bar' },
-      { name: 'Cable Straight-Bar Curl',      sets: '3', reps: '10-15',      usesBar: false, link: 'https://www.fitnessai.com/exercise/cable-curl-with-lat-bar' },
-      { name: 'Smith Machine Bent-Over Row',  sets: '3', reps: '8-10',       usesBar: true,  link: 'https://www.fitnessai.com/exercise/bent-over-row' },
-      { name: 'Planks',                       sets: '3', reps: 'Max hold',   usesBar: false, type: 'plank',    link: 'https://www.fitnessai.com/exercise/plank' },
+    day:'Friday', label:'PULL', subtitle:'Back · Biceps · Core', accent:'#47CFFF',
+    exercises:[
+      {name:'One-Arm LAT Pulldown',        sets:'3',reps:'10-12 ea.',  usesBar:false, link:'https://www.fitnessai.com/exercise/one-arm-lat-pulldown'},
+      {name:'LAT Pulldown',                sets:'4',reps:'8-12',       usesBar:false, link:'https://www.fitnessai.com/exercise/lat-pulldown'},
+      {name:'Cable Seated Row',            sets:'3',reps:'10-12',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-row-with-lat-bar'},
+      {name:'Cable Straight-Bar Curl',     sets:'3',reps:'10-15',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-curl-with-lat-bar'},
+      {name:'Smith Machine Bent-Over Row', sets:'3',reps:'8-10',       usesBar:true,  link:'https://www.fitnessai.com/exercise/bent-over-row'},
+      {name:'Planks',                      sets:'3',reps:'Max hold',   usesBar:false, type:'plank', link:'https://www.fitnessai.com/exercise/plank'},
     ]
   }
 ];
@@ -181,7 +157,7 @@ function scheduleLocalSave() {
   saveTimer = setTimeout(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(weights));
-      showStatus('saved', '✓ SAVED', 2200);
+      showStatus('saved','✓ SAVED',2200);
     } catch(e) {}
     if (API_URL) syncToSheets();
   }, 600);
@@ -191,85 +167,157 @@ function showStatus(cls, msg, duration) {
   const el = document.getElementById('saveStatus');
   el.className = 'save-status ' + cls;
   el.textContent = msg;
-  if (duration) setTimeout(() => { el.className = 'save-status'; el.textContent = '✓ SAVED'; }, duration);
+  if (duration) setTimeout(() => { el.className = 'save-status saved'; el.textContent = '✓ SAVED'; }, duration);
 }
 
-// ── Google Sheets sync ────────────────────────────────────────────────────────
 function syncToSheets() {
   if (!API_URL) return;
-  showStatus('syncing', '⟳ SYNCING', 0);
+  showStatus('syncing','⟳ SYNCING',0);
   fetch(API_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ app: 'Workout Tracker', data: weights })
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({app:'Workout Tracker', data: weights})
   })
-  .then(() => showStatus('saved', '✓ SYNCED', 2200))
-  .catch(() => showStatus('error', '✗ SYNC FAILED', 3000));
+  .then(() => showStatus('saved','✓ SYNCED',2200))
+  .catch(() => showStatus('error','✗ SYNC FAILED',3000));
 }
 
 // ── Timers ────────────────────────────────────────────────────────────────────
 const activeTimers = {};
-function fmt(s) { return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function fmt(s) { return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 
 function stopTimer(key) {
-  if (activeTimers[key]) {
-    clearInterval(activeTimers[key].interval);
-    const { btn, countdownEl, seconds } = activeTimers[key];
-    btn.classList.remove('active');
-    btn.style.color = ''; btn.style.borderColor = ''; btn.style.background = '';
-    if (countdownEl) countdownEl.textContent = fmt(seconds);
-    delete activeTimers[key];
-  }
+  if (!activeTimers[key]) return;
+  clearInterval(activeTimers[key].interval);
+  const {btn, countdownEl, seconds} = activeTimers[key];
+  btn.classList.remove('active');
+  btn.style.color=''; btn.style.borderColor=''; btn.style.background='';
+  if (countdownEl) countdownEl.textContent = fmt(seconds);
+  delete activeTimers[key];
 }
 
 function startTimer(key, btn, countdownEl, seconds, accent) {
   stopTimer(key);
   let remaining = seconds;
   btn.classList.add('active');
-  btn.style.color = accent;
-  btn.style.borderColor = accent + '99';
-  btn.style.background = accent + '18';
+  btn.style.color=accent; btn.style.borderColor=accent+'99'; btn.style.background=accent+'18';
   if (countdownEl) countdownEl.textContent = fmt(remaining);
   const interval = setInterval(() => {
     remaining--;
     if (countdownEl) countdownEl.textContent = fmt(remaining);
     if (remaining <= 0) {
-      clearInterval(interval);
-      delete activeTimers[key];
+      clearInterval(interval); delete activeTimers[key];
       btn.classList.remove('active');
-      btn.style.color = ''; btn.style.borderColor = ''; btn.style.background = '';
+      btn.style.color=''; btn.style.borderColor=''; btn.style.background='';
       if (countdownEl) countdownEl.textContent = fmt(seconds);
     }
   }, 1000);
-  activeTimers[key] = { interval, btn, countdownEl, seconds };
+  activeTimers[key] = {interval, btn, countdownEl, seconds};
 }
 
 // ── Stopwatch ─────────────────────────────────────────────────────────────────
 const activeStopwatches = {};
 function startStopwatch(key, btn, displayEl, accent, onStop) {
   if (activeStopwatches[key]) {
-    // Stop
     clearInterval(activeStopwatches[key].interval);
     const elapsed = activeStopwatches[key].elapsed;
     delete activeStopwatches[key];
-    btn.classList.remove('running');
-    btn.style.color = ''; btn.style.borderColor = ''; btn.style.background = '';
-    btn.textContent = '▶ Start';
+    btn.classList.remove('active');
+    btn.style.color=''; btn.style.borderColor=''; btn.style.background='';
+    btn.textContent='▶ Start';
     onStop(elapsed);
     return;
   }
   let elapsed = 0;
-  btn.classList.add('running');
-  btn.style.color = accent; btn.style.borderColor = accent + '99'; btn.style.background = accent + '18';
-  btn.textContent = '■ Stop';
+  btn.classList.add('active');
+  btn.style.color=accent; btn.style.borderColor=accent+'99'; btn.style.background=accent+'18';
+  btn.textContent='■ Stop';
   displayEl.textContent = fmt(0);
   const interval = setInterval(() => {
     elapsed++;
     displayEl.textContent = fmt(elapsed);
     activeStopwatches[key].elapsed = elapsed;
   }, 1000);
-  activeStopwatches[key] = { interval, elapsed };
+  activeStopwatches[key] = {interval, elapsed};
+}
+
+// ── Between row builder ───────────────────────────────────────────────────────
+// Stores timer references directly on the DOM element so counter buttons
+// can reliably find them at click time regardless of closure scope.
+function makeBetweenRow(a, exKey, exRest) {
+  const between = document.createElement('div');
+  between.className = 'between-row';
+
+  const lbl = document.createElement('span'); lbl.className = 'between-label'; lbl.textContent = 'next exercise';
+  const line = document.createElement('div'); line.className = 'between-line';
+  const exBtn = document.createElement('button'); exBtn.className = 'timer-btn';
+  const exStatic = document.createElement('span'); exStatic.style.pointerEvents='none'; exStatic.textContent='⏱ Next Ex ';
+  const exCd = document.createElement('span'); exCd.style.pointerEvents='none'; exCd.textContent=fmt(exRest);
+  exBtn.appendChild(exStatic); exBtn.appendChild(exCd);
+  exBtn.addEventListener('click', () => startTimer(exKey, exBtn, exCd, exRest, a));
+
+  // Store on element for access at counter click time
+  between._btn = exBtn;
+  between._cd = exCd;
+  between._key = exKey;
+  between._secs = exRest;
+  between._accent = a;
+
+  between.appendChild(lbl); between.appendChild(line); between.appendChild(exBtn);
+  return between;
+}
+
+function fireBetweenTimer(betweenEl) {
+  if (betweenEl) startTimer(betweenEl._key, betweenEl._btn, betweenEl._cd, betweenEl._secs, betweenEl._accent);
+}
+
+// ── Reset all counters in a section ──────────────────────────────────────────
+function resetSection(section) {
+  section.querySelectorAll('.set-counter-btn').forEach(b => {
+    b.textContent = b.dataset.resetLabel;
+    b.style.color=''; b.style.borderColor=''; b.style.background='';
+    b._count = 0;
+  });
+  section.querySelectorAll('.set-timer-inline').forEach(t => t.style.display='none');
+}
+
+// ── Make set counter button ───────────────────────────────────────────────────
+function makeSetCounter(totalSets, setRest, setTimerKey, a, section, isLast, getBetweenEl) {
+  const counterBtn = document.createElement('button');
+  counterBtn.className = 'timer-btn set-counter-btn';
+  counterBtn.dataset.resetLabel = 'Set 0/'+totalSets;
+  counterBtn.textContent = 'Set 0/'+totalSets;
+  counterBtn._count = 0;
+
+  const setTimerBtn = document.createElement('button');
+  setTimerBtn.className = 'timer-btn set-timer-inline';
+  setTimerBtn.style.display = 'none';
+  const setStatic = document.createElement('span'); setStatic.style.pointerEvents='none'; setStatic.textContent='⏱ Rest ';
+  const setCd = document.createElement('span'); setCd.style.pointerEvents='none'; setCd.textContent=fmt(setRest);
+  setTimerBtn.appendChild(setStatic); setTimerBtn.appendChild(setCd);
+  setTimerBtn.addEventListener('click', () => startTimer(setTimerKey, setTimerBtn, setCd, setRest, a));
+
+  counterBtn.addEventListener('click', () => {
+    if (counterBtn._count >= totalSets) return;
+    counterBtn._count++;
+    const isMax = counterBtn._count === totalSets;
+    counterBtn.textContent = 'Set '+counterBtn._count+'/'+totalSets;
+    counterBtn.style.color = isMax ? a : '';
+    counterBtn.style.borderColor = isMax ? a+'99' : '';
+    counterBtn.style.background = isMax ? a+'18' : '';
+    if (isMax) {
+      stopTimer(setTimerKey);
+      setTimerBtn.style.display = 'none';
+      // Fire next exercise timer — resolved at click time from DOM
+      fireBetweenTimer(getBetweenEl());
+      if (isLast) setTimeout(() => resetSection(section), 1500);
+    } else {
+      setTimerBtn.style.display = '';
+      startTimer(setTimerKey, setTimerBtn, setCd, setRest, a);
+    }
+  });
+
+  return {counterBtn, setTimerBtn};
 }
 
 // ── Render ────────────────────────────────────────────────────────────────────
@@ -290,332 +338,178 @@ function render() {
     hdr.innerHTML = `<span class="day-name" style="color:${a}">${day.day}</span><span class="day-label">${day.label}</span><span class="day-subtitle">${day.subtitle}</span>`;
     section.appendChild(hdr);
 
+    // We'll collect between-row elements keyed by exercise index
+    // so each card's counter can look up its between-row at click time
+    const betweenRows = {};
+
     day.exercises.forEach((ex, idx) => {
       const isLast = idx === day.exercises.length - 1;
       const isCompound = COMPOUND.has(ex.name);
       const setRest = isCompound ? 90 : 60;
       const exRest = isCompound ? 120 : 75;
       const totalSets = parseInt(ex.sets);
+      const setTimerKey = day.day+'-'+ex.name+'-set';
+      const exTimerKey = day.day+'-'+ex.name+'-ex';
+
+      // getBetweenEl: called at click time, not at render time
+      const getBetweenEl = () => betweenRows[idx];
 
       const card = document.createElement('div');
-      card.className = 'exercise-card' + (isLast ? ' last' : '');
+      card.className = 'exercise-card'+(isLast?' last':'');
 
-      // Top: demo + name
-      const top = document.createElement('div');
-      top.className = 'ex-top';
+      // Demo + name
+      const top = document.createElement('div'); top.className = 'ex-top';
       const demoBtn = document.createElement('a');
-      demoBtn.href = ex.link; demoBtn.target = '_blank'; demoBtn.rel = 'noopener noreferrer';
-      demoBtn.className = 'demo-btn';
-      demoBtn.textContent = '▶';
-      demoBtn.style.color = a; demoBtn.style.borderColor = a+'55'; demoBtn.style.background = a+'10';
-      demoBtn.addEventListener('mouseenter', () => { demoBtn.style.background = a+'28'; demoBtn.style.borderColor = a; });
-      demoBtn.addEventListener('mouseleave', () => { demoBtn.style.background = a+'10'; demoBtn.style.borderColor = a+'55'; });
-      const nameSpan = document.createElement('span');
-      nameSpan.className = 'ex-name'; nameSpan.textContent = ex.name;
-      top.appendChild(demoBtn); top.appendChild(nameSpan);
-      card.appendChild(top);
+      demoBtn.href=ex.link; demoBtn.target='_blank'; demoBtn.rel='noopener noreferrer';
+      demoBtn.className='demo-btn'; demoBtn.textContent='▶';
+      demoBtn.style.color=a; demoBtn.style.borderColor=a+'55'; demoBtn.style.background=a+'10';
+      demoBtn.addEventListener('mouseenter',()=>{demoBtn.style.background=a+'28';demoBtn.style.borderColor=a;});
+      demoBtn.addEventListener('mouseleave',()=>{demoBtn.style.background=a+'10';demoBtn.style.borderColor=a+'55';});
+      const nameSpan = document.createElement('span'); nameSpan.className='ex-name'; nameSpan.textContent=ex.name;
+      top.appendChild(demoBtn); top.appendChild(nameSpan); card.appendChild(top);
 
       // Meta
-      const meta = document.createElement('div');
-      meta.className = 'ex-meta';
-      const setsEl = document.createElement('span');
-      setsEl.className = 'sets-badge';
-      setsEl.style.color = a; setsEl.style.background = a+'18';
-      setsEl.textContent = ex.sets + ' sets';
-      const repsEl = document.createElement('span');
-      repsEl.className = 'reps-badge';
-      repsEl.textContent = ex.reps + ' reps';
-      meta.appendChild(setsEl); meta.appendChild(repsEl);
-      card.appendChild(meta);
+      const meta = document.createElement('div'); meta.className='ex-meta';
+      const setsEl = document.createElement('span'); setsEl.className='sets-badge'; setsEl.style.color=a; setsEl.style.background=a+'18'; setsEl.textContent=ex.sets+' sets';
+      const repsEl = document.createElement('span'); repsEl.className='reps-badge'; repsEl.textContent=ex.reps+' reps';
+      meta.appendChild(setsEl); meta.appendChild(repsEl); card.appendChild(meta);
 
-      // ── PLANK exercise ──────────────────────────────────────────────────────
+      // ── PLANK ──────────────────────────────────────────────────────────────
       if (ex.type === 'plank') {
-        for (let s = 1; s <= totalSets; s++) {
-          const plankKey = ex.name + '-set' + s;
+        for (let s=1; s<=totalSets; s++) {
+          const plankKey = ex.name+'-set'+s;
           const savedTime = weights[plankKey] || 0;
-
-          const plankRow = document.createElement('div');
-          plankRow.className = 'plank-row';
-
-          const plankLbl = document.createElement('span');
-          plankLbl.className = 'plank-set-label';
-          plankLbl.textContent = 'SET ' + s;
-
+          const plankRow = document.createElement('div'); plankRow.className='plank-row';
+          const plankLbl = document.createElement('span'); plankLbl.className='plank-set-label'; plankLbl.textContent='SET '+s;
           const timeDisplay = document.createElement('span');
-          timeDisplay.className = 'plank-time-display' + (savedTime ? ' has-time' : '');
-          timeDisplay.style.color = savedTime ? a : '';
-          timeDisplay.style.borderColor = savedTime ? a+'60' : '';
-          timeDisplay.style.background = savedTime ? a+'12' : '';
-          timeDisplay.textContent = savedTime ? fmt(savedTime) : '--:--';
-
-          const swBtn = document.createElement('button');
-          swBtn.className = 'stopwatch-btn';
-          swBtn.textContent = '▶ Start';
-          swBtn.style.color = '#555';
-
-          const swKey = day.day + '-' + ex.name + '-sw' + s;
+          timeDisplay.className='plank-time-display'+(savedTime?' has-time':'');
+          timeDisplay.style.color=savedTime?a:''; timeDisplay.style.borderColor=savedTime?a+'60':''; timeDisplay.style.background=savedTime?a+'12':'';
+          timeDisplay.textContent=savedTime?fmt(savedTime):'--:--';
+          const swBtn = document.createElement('button'); swBtn.className='stopwatch-btn'; swBtn.textContent='▶ Start'; swBtn.style.color='#555';
+          const swKey = day.day+'-'+ex.name+'-sw'+s;
           swBtn.addEventListener('click', () => {
             startStopwatch(swKey, swBtn, timeDisplay, a, (elapsed) => {
-              // Only save if it beats previous best
               const prev = weights[plankKey] || 0;
               if (elapsed > prev) {
                 weights[plankKey] = elapsed;
                 timeDisplay.textContent = fmt(elapsed);
-                timeDisplay.className = 'plank-time-display has-time';
-                timeDisplay.style.color = a;
-                timeDisplay.style.borderColor = a+'60';
-                timeDisplay.style.background = a+'12';
+                timeDisplay.className='plank-time-display has-time';
+                timeDisplay.style.color=a; timeDisplay.style.borderColor=a+'60'; timeDisplay.style.background=a+'12';
                 scheduleLocalSave();
               } else {
-                // Revert display to saved best
                 timeDisplay.textContent = prev ? fmt(prev) : '--:--';
               }
             });
           });
-
-          plankRow.appendChild(plankLbl);
-          plankRow.appendChild(timeDisplay);
-          plankRow.appendChild(swBtn);
+          plankRow.appendChild(plankLbl); plankRow.appendChild(timeDisplay); plankRow.appendChild(swBtn);
           card.appendChild(plankRow);
         }
 
-        // Set counter for plank (still tracks completion)
-        const plankTimerRow = document.createElement('div');
-        plankTimerRow.className = 'timer-row';
-        plankTimerRow.style.marginTop = '10px';
-
-        let plankCount = 0;
-        const plankCounterBtn = document.createElement('button');
-        plankCounterBtn.className = 'timer-btn set-counter-btn';
-        plankCounterBtn.textContent = 'Set 0/' + totalSets;
-        plankCounterBtn.dataset.resetLabel = 'Set 0/' + totalSets;
-        plankCounterBtn.classList.add('set-counter-btn');
-
-        const plankTimerBtn = document.createElement('button');
-        plankTimerBtn.className = 'timer-btn set-timer-inline';
-        plankTimerBtn.style.display = 'none';
-        const plankTimerStatic = document.createElement('span');
-        plankTimerStatic.style.pointerEvents = 'none';
-        plankTimerStatic.textContent = '⏱ Rest ';
-        const plankTimerCountdown = document.createElement('span');
-        plankTimerCountdown.style.pointerEvents = 'none';
-        plankTimerCountdown.textContent = fmt(setRest);
-        plankTimerBtn.appendChild(plankTimerStatic);
-        plankTimerBtn.appendChild(plankTimerCountdown);
-        const plankSetKey = day.day + '-' + ex.name + '-set';
-        plankTimerBtn.addEventListener('click', () => startTimer(plankSetKey, plankTimerBtn, plankTimerCountdown, setRest, a));
-
-        let plankNextBtn = null, plankNextCountdown = null;
-
-        plankCounterBtn.addEventListener('click', () => {
-          if (plankCount >= totalSets) return;
-          plankCount++;
-          const isMax = plankCount === totalSets;
-          plankCounterBtn.textContent = 'Set ' + plankCount + '/' + totalSets;
-          plankCounterBtn.style.color = isMax ? a : '';
-          plankCounterBtn.style.borderColor = isMax ? a+'99' : '';
-          plankCounterBtn.style.background = isMax ? a+'18' : '';
-          if (isMax) {
-            stopTimer(plankSetKey);
-            plankTimerBtn.style.display = 'none';
-            if (plankNextBtn) startTimer(day.day+'-'+ex.name+'-ex', plankNextBtn, plankNextCountdown, exRest, a);
-            if (isLast) {
-              setTimeout(() => {
-                section.querySelectorAll('.set-counter-btn').forEach(b => {
-                  b.textContent = b.dataset.resetLabel;
-                  b.style.color = ''; b.style.borderColor = ''; b.style.background = '';
-                  b._count = 0;
-                });
-                section.querySelectorAll('.set-timer-inline').forEach(t => t.style.display = 'none');
-              }, 1500);
-            }
-          } else {
-            plankTimerBtn.style.display = '';
-            startTimer(plankSetKey, plankTimerBtn, plankTimerCountdown, setRest, a);
-          }
-        });
-
-        plankTimerRow.appendChild(plankCounterBtn);
-        plankTimerRow.appendChild(plankTimerBtn);
-        card.appendChild(plankTimerRow);
-
+        const timerRow = document.createElement('div'); timerRow.className='timer-row'; timerRow.style.marginTop='10px';
+        const {counterBtn, setTimerBtn} = makeSetCounter(totalSets, setRest, setTimerKey, a, section, isLast, getBetweenEl);
+        timerRow.appendChild(counterBtn); timerRow.appendChild(setTimerBtn);
+        card.appendChild(timerRow);
         section.appendChild(card);
+
         if (!isLast) {
-          const between = makeBetweenRow(a, ex, day, exRest, (btn, cd) => { plankNextBtn = btn; plankNextCountdown = cd; });
+          const between = makeBetweenRow(a, exTimerKey, exRest);
+          betweenRows[idx] = between;
           section.appendChild(between);
         }
         return;
       }
 
-      // ── REPS ONLY exercise (Hanging Knee Raises) ────────────────────────────
+      // ── REPS ONLY (Hanging Knee Raises) ────────────────────────────────────
       if (ex.type === 'reps_only') {
-        const repsKey = ex.name + '-target';
+        const repsKey = ex.name+'-target';
         const savedTarget = weights[repsKey] || 15;
+        repsEl.textContent = savedTarget+' reps';
 
-        const repsTargetRow = document.createElement('div');
-        repsTargetRow.className = 'reps-target-row';
-        const repsTargetLbl = document.createElement('span');
-        repsTargetLbl.className = 'reps-target-label';
-        repsTargetLbl.textContent = 'TARGET REPS';
+        const repsTargetRow = document.createElement('div'); repsTargetRow.className='reps-target-row';
+        const repsTargetLbl = document.createElement('span'); repsTargetLbl.className='reps-target-label'; repsTargetLbl.textContent='TARGET REPS';
         const repsTargetInput = document.createElement('input');
-        repsTargetInput.type = 'number'; repsTargetInput.min = '1'; repsTargetInput.step = '1';
-        repsTargetInput.className = 'reps-target-input';
-        repsTargetInput.value = savedTarget;
-        repsTargetInput.style.borderColor = a+'60'; repsTargetInput.style.background = a+'12'; repsTargetInput.style.color = '#fff';
-        repsTargetInput.addEventListener('focus', () => { repsTargetInput.style.borderColor = a; repsTargetInput.style.background = a+'20'; });
-        repsTargetInput.addEventListener('blur', () => { repsTargetInput.style.borderColor = a+'60'; repsTargetInput.style.background = a+'12'; });
-        repsTargetInput.addEventListener('input', () => {
-          weights[repsKey] = parseInt(repsTargetInput.value) || 15;
-          scheduleLocalSave();
-          // Update the reps badge
-          repsEl.textContent = repsTargetInput.value + ' reps';
+        repsTargetInput.type='number'; repsTargetInput.min='1'; repsTargetInput.step='1';
+        repsTargetInput.className='reps-target-input'; repsTargetInput.value=savedTarget;
+        repsTargetInput.style.borderColor=a+'60'; repsTargetInput.style.background=a+'12'; repsTargetInput.style.color='#fff';
+        repsTargetInput.addEventListener('focus',()=>{repsTargetInput.style.borderColor=a; repsTargetInput.style.background=a+'20';});
+        repsTargetInput.addEventListener('blur',()=>{repsTargetInput.style.borderColor=a+'60'; repsTargetInput.style.background=a+'12';});
+        repsTargetInput.addEventListener('input',()=>{
+          const v = parseInt(repsTargetInput.value)||15;
+          weights[repsKey]=v; scheduleLocalSave();
+          repsEl.textContent=v+' reps';
         });
         repsTargetRow.appendChild(repsTargetLbl); repsTargetRow.appendChild(repsTargetInput);
         card.appendChild(repsTargetRow);
 
-        // Update reps badge to show saved target
-        repsEl.textContent = savedTarget + ' reps';
-      }
-
-      // ── STANDARD weight exercises ───────────────────────────────────────────
-      if (!ex.type || ex.type === 'reps_only') {
-        if (!ex.type) {
-          const savedVal = weights[ex.name] || '';
-          const plates = parseFloat(savedVal);
-          const hasInitVal = savedVal !== '' && !isNaN(plates);
-          const total = hasInitVal ? plates + (ex.usesBar ? BAR : 0) : null;
-
-          // Plates/weight input
-          const weightRow = document.createElement('div');
-          weightRow.className = 'weight-row';
-          const wLabel = document.createElement('span');
-          wLabel.className = 'weight-label';
-          wLabel.textContent = ex.usesBar ? 'PLATES' : 'WEIGHT';
-          const input = document.createElement('input');
-          input.type = 'number'; input.min = '0'; input.step = '5'; input.placeholder = '--';
-          input.className = 'weight-input'; input.value = savedVal;
-          if (savedVal !== '') {
-            input.style.borderColor = a+'60'; input.style.background = a+'12'; input.style.color = '#fff';
-          }
-          input.addEventListener('focus', () => { input.style.borderColor = a; input.style.background = a+'20'; input.style.color = '#fff'; });
-          input.addEventListener('blur', () => {
-            const v = input.value;
-            input.style.borderColor = v !== '' ? a+'60' : 'rgba(255,255,255,0.1)';
-            input.style.background = v !== '' ? a+'12' : 'rgba(255,255,255,0.04)';
-            input.style.color = v !== '' ? '#fff' : '#555';
-          });
-
-          const totalEl = document.createElement('span');
-          if (total !== null) {
-            totalEl.className = 'total-badge'; totalEl.style.color = a; totalEl.style.background = a+'18';
-            totalEl.textContent = total + ' lbs';
-          } else { totalEl.className = 'total-dash'; totalEl.textContent = '--'; }
-
-          input.addEventListener('input', () => {
-            const v = input.value;
-            weights[ex.name] = v; scheduleLocalSave();
-            const p = parseFloat(v);
-            const hasValue = v !== '' && !isNaN(p);
-            const t = hasValue ? p + (ex.usesBar ? BAR : 0) : null;
-            if (t !== null) { totalEl.className = 'total-badge'; totalEl.style.color = a; totalEl.style.background = a+'18'; totalEl.textContent = t + ' lbs'; }
-            else { totalEl.className = 'total-dash'; totalEl.style.color = ''; totalEl.style.background = ''; totalEl.textContent = '--'; }
-          });
-
-          weightRow.appendChild(wLabel); weightRow.appendChild(input);
-          card.appendChild(weightRow);
-
-          // Total row
-          const totalRow = document.createElement('div');
-          totalRow.className = 'weight-row'; totalRow.style.marginBottom = '10px';
-          const totalLbl = document.createElement('span');
-          totalLbl.className = 'total-label';
-          totalLbl.textContent = ex.usesBar ? 'Total Weight (inc. bar):' : 'Total Weight:';
-          totalRow.appendChild(totalLbl); totalRow.appendChild(totalEl);
-          card.appendChild(totalRow);
-        }
-
-        // Set counter + inline rest timer
-        const timerRow = document.createElement('div');
-        timerRow.className = 'timer-row';
-
-        let setCount = 0;
-        const counterBtn = document.createElement('button');
-        counterBtn.className = 'timer-btn set-counter-btn';
-        counterBtn.textContent = 'Set 0/' + totalSets;
-        counterBtn.dataset.resetLabel = 'Set 0/' + totalSets;
-        counterBtn._count = 0;
-
-        const setTimerBtn = document.createElement('button');
-        setTimerBtn.className = 'timer-btn set-timer-inline';
-        setTimerBtn.style.display = 'none';
-        const setTimerStatic = document.createElement('span');
-        setTimerStatic.style.pointerEvents = 'none'; setTimerStatic.textContent = '⏱ Rest ';
-        const setTimerCountdown = document.createElement('span');
-        setTimerCountdown.style.pointerEvents = 'none'; setTimerCountdown.textContent = fmt(setRest);
-        setTimerBtn.appendChild(setTimerStatic); setTimerBtn.appendChild(setTimerCountdown);
-        const setTimerKey = day.day + '-' + ex.name + '-set';
-        setTimerBtn.addEventListener('click', () => startTimer(setTimerKey, setTimerBtn, setTimerCountdown, setRest, a));
-
-        let nextExBtn = null, nextExCountdown = null;
-
-        counterBtn.addEventListener('click', () => {
-          if (setCount >= totalSets) return;
-          setCount++;
-          counterBtn._count = setCount;
-          const isMax = setCount === totalSets;
-          counterBtn.textContent = 'Set ' + setCount + '/' + totalSets;
-          counterBtn.style.color = isMax ? a : '';
-          counterBtn.style.borderColor = isMax ? a+'99' : '';
-          counterBtn.style.background = isMax ? a+'18' : '';
-          if (isMax) {
-            stopTimer(setTimerKey);
-            setTimerBtn.style.display = 'none';
-            if (nextExBtn) startTimer(day.day+'-'+ex.name+'-ex', nextExBtn, nextExCountdown, exRest, a);
-            if (isLast) {
-              setTimeout(() => {
-                section.querySelectorAll('.set-counter-btn').forEach(b => {
-                  b.textContent = b.dataset.resetLabel; b.style.color = ''; b.style.borderColor = ''; b.style.background = ''; b._count = 0;
-                });
-                section.querySelectorAll('.set-timer-inline').forEach(t => t.style.display = 'none');
-              }, 1500);
-            }
-          } else {
-            setTimerBtn.style.display = '';
-            startTimer(setTimerKey, setTimerBtn, setTimerCountdown, setRest, a);
-          }
-        });
-
+        const timerRow = document.createElement('div'); timerRow.className='timer-row';
+        const {counterBtn, setTimerBtn} = makeSetCounter(totalSets, setRest, setTimerKey, a, section, isLast, getBetweenEl);
         timerRow.appendChild(counterBtn); timerRow.appendChild(setTimerBtn);
         card.appendChild(timerRow);
+        section.appendChild(card);
+
+        if (!isLast) {
+          const between = makeBetweenRow(a, exTimerKey, exRest);
+          betweenRows[idx] = between;
+          section.appendChild(between);
+        }
+        return;
       }
+
+      // ── STANDARD weight exercise ────────────────────────────────────────────
+      const savedVal = weights[ex.name] || '';
+      const plates = parseFloat(savedVal);
+      const hasInitVal = savedVal !== '' && !isNaN(plates);
+      const total = hasInitVal ? plates + (ex.usesBar ? BAR : 0) : null;
+
+      const weightRow = document.createElement('div'); weightRow.className='weight-row';
+      const wLabel = document.createElement('span'); wLabel.className='weight-label'; wLabel.textContent=ex.usesBar?'PLATES':'WEIGHT';
+      const input = document.createElement('input');
+      input.type='number'; input.min='0'; input.step='5'; input.placeholder='--';
+      input.className='weight-input'; input.value=savedVal;
+      if (savedVal!==''){input.style.borderColor=a+'60';input.style.background=a+'12';input.style.color='#fff';}
+      input.addEventListener('focus',()=>{input.style.borderColor=a;input.style.background=a+'20';input.style.color='#fff';});
+      input.addEventListener('blur',()=>{
+        const v=input.value;
+        input.style.borderColor=v!==''?a+'60':'rgba(255,255,255,0.1)';
+        input.style.background=v!==''?a+'12':'rgba(255,255,255,0.04)';
+        input.style.color=v!==''?'#fff':'#555';
+      });
+
+      const totalEl = document.createElement('span');
+      if (total!==null){totalEl.className='total-badge';totalEl.style.color=a;totalEl.style.background=a+'18';totalEl.textContent=total+' lbs';}
+      else{totalEl.className='total-dash';totalEl.textContent='--';}
+
+      input.addEventListener('input',()=>{
+        const v=input.value; weights[ex.name]=v; scheduleLocalSave();
+        const p=parseFloat(v); const hasVal=v!==''&&!isNaN(p);
+        const t=hasVal?p+(ex.usesBar?BAR:0):null;
+        if(t!==null){totalEl.className='total-badge';totalEl.style.color=a;totalEl.style.background=a+'18';totalEl.textContent=t+' lbs';}
+        else{totalEl.className='total-dash';totalEl.style.color='';totalEl.style.background='';totalEl.textContent='--';}
+      });
+
+      weightRow.appendChild(wLabel); weightRow.appendChild(input); card.appendChild(weightRow);
+
+      const totalRow = document.createElement('div'); totalRow.className='weight-row'; totalRow.style.marginBottom='10px';
+      const totalLbl = document.createElement('span'); totalLbl.className='total-label';
+      totalLbl.textContent=ex.usesBar?'Total Weight (inc. bar):':'Total Weight:';
+      totalRow.appendChild(totalLbl); totalRow.appendChild(totalEl); card.appendChild(totalRow);
+
+      const timerRow = document.createElement('div'); timerRow.className='timer-row';
+      const {counterBtn, setTimerBtn} = makeSetCounter(totalSets, setRest, setTimerKey, a, section, isLast, getBetweenEl);
+      timerRow.appendChild(counterBtn); timerRow.appendChild(setTimerBtn);
+      card.appendChild(timerRow);
 
       section.appendChild(card);
 
-      // Between row
       if (!isLast) {
-        const between = makeBetweenRow(a, ex, day, exRest, (btn, cd) => { nextExBtn = btn; nextExCountdown = cd; });
+        const between = makeBetweenRow(a, exTimerKey, exRest);
+        betweenRows[idx] = between;
         section.appendChild(between);
       }
     });
 
     container.appendChild(section);
   });
-}
-
-function makeBetweenRow(a, ex, day, exRest, wireCallback) {
-  const between = document.createElement('div');
-  between.className = 'between-row';
-  const lbl = document.createElement('span'); lbl.className = 'between-label'; lbl.textContent = 'next exercise';
-  const line = document.createElement('div'); line.className = 'between-line';
-  const exBtn = document.createElement('button'); exBtn.className = 'timer-btn';
-  const exKey = day.day + '-' + ex.name + '-ex';
-  const exStaticLabel = document.createElement('span'); exStaticLabel.style.pointerEvents = 'none'; exStaticLabel.textContent = '⏱ Next Ex ';
-  const exCountdown = document.createElement('span'); exCountdown.style.pointerEvents = 'none'; exCountdown.textContent = fmt(exRest);
-  exBtn.appendChild(exStaticLabel); exBtn.appendChild(exCountdown);
-  exBtn.addEventListener('click', () => startTimer(exKey, exBtn, exCountdown, exRest, a));
-  wireCallback(exBtn, exCountdown);
-  between.appendChild(lbl); between.appendChild(line); between.appendChild(exBtn);
-  return between;
 }
 
 render();

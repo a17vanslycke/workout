@@ -109,7 +109,7 @@ const COMPOUND = new Set([
   'Smith Machine Incline Press','Smith Machine Shrugs',
   'Smith Machine Bent-Over Row','Smith Machine Back Squat',
   'Smith Machine Romanian Deadlift','Smith Machine Reverse Lunge',
-  'LAT Pulldown','Cable Seated Row','One-Arm LAT Pulldown','Hanging Knee Raises'
+  'LAT Pulldown','Cable Seated Row','One-Arm LAT Pulldown'
 ]);
 
 const WORKOUT = [
@@ -121,7 +121,7 @@ const WORKOUT = [
       {name:'Smith Machine Incline Press',  sets:'3',reps:'8-12',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-incline-bench-press'},
       {name:'Cable Straight-Bar Pushdown',  sets:'3',reps:'10-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-push-down'},
       {name:'Smith Machine Shrugs',         sets:'3',reps:'12-15',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-shrug'},
-      {name:'Hanging Knee Raises',          sets:'3',reps:'15',        usesBar:false, type:'reps_only', link:'https://www.fitnessai.com/exercise/hanging-knee-raise'},
+      {name:'Cable Crunch',                  sets:'3',reps:'12-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
     ]
   },
   {
@@ -131,7 +131,7 @@ const WORKOUT = [
       {name:'Smith Machine Romanian Deadlift', sets:'3',reps:'10-12',     usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-romanian-deadlift'},
       {name:'Smith Machine Reverse Lunge',     sets:'3',reps:'10 ea. leg',usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-backwards-lunge'},
       {name:'Smith Machine Calf Raise',        sets:'3',reps:'15-20',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-calf-raise'},
-      {name:'Cable Crunch',                    sets:'3',reps:'12-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
+      {name:'Planks',                          sets:'3',reps:'Max hold',  usesBar:false, type:'plank', link:'https://www.fitnessai.com/exercise/plank'},
     ]
   },
   {
@@ -142,7 +142,7 @@ const WORKOUT = [
       {name:'Cable Seated Row',            sets:'3',reps:'10-12',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-row-with-lat-bar'},
       {name:'Cable Straight-Bar Curl',     sets:'3',reps:'10-15',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-curl-with-lat-bar'},
       {name:'Smith Machine Bent-Over Row', sets:'3',reps:'8-10',       usesBar:true,  link:'https://www.fitnessai.com/exercise/bent-over-row'},
-      {name:'Planks',                      sets:'3',reps:'Max hold',   usesBar:false, type:'plank', link:'https://www.fitnessai.com/exercise/plank'},
+      {name:'Cable Crunch',                sets:'3',reps:'12-15',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
     ]
   }
 ];
@@ -419,7 +419,7 @@ function render() {
         return;
       }
 
-      // ── REPS ONLY (Hanging Knee Raises) ────────────────────────────────────
+      // ── REPS ONLY exercise ────────────────────────────────────────────────────
       if (ex.type === 'reps_only') {
         const repsKey = ex.name+'-target';
         const savedTarget = weights[repsKey] || 15;

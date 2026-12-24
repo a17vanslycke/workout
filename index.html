@@ -87,7 +87,7 @@
   <div class="header-top">
     <div>
       <h1>WORKOUT TRACKER</h1>
-      <p class="subtitle">Hlivelood Smith Machine &nbsp;·&nbsp; ▶ opens exercise demo &nbsp;·&nbsp; weights save automatically</p>
+      <p class="subtitle">Home &amp; Work &nbsp;·&nbsp; ▶ opens exercise demo &nbsp;·&nbsp; weights save automatically</p>
     </div>
     <div class="save-status" id="saveStatus">✓ SAVED</div>
   </div>
@@ -104,52 +104,70 @@
 const BAR = 20;
 const STORAGE_KEY = 'mwf-weights-v1';
 
-const COMPOUND = new Set([
-  'Smith Machine Bench Press','Smith Machine Overhead Press',
-  'Smith Machine Incline Press','Smith Machine Shrugs',
-  'Smith Machine Bent-Over Row','Smith Machine Back Squat',
-  'Smith Machine Romanian Deadlift','Smith Machine Reverse Lunge',
-  'LAT Pulldown','Cable Seated Row','One-Arm LAT Pulldown'
-]);
+const COMPOUND = new Set(['Bench Press','Incline Press','Machine Shoulder Press','Lat Pulldown','Seated Cable Row','Single-Arm Cable Row','Overhead Press','Close-Grip Press','Back Squat','Romanian Deadlift','Reverse Lunge']);
 
-const WORKOUT = [
-  {
-    day:'Monday', label:'PUSH', subtitle:'Chest · Shoulders · Triceps · Core', accent:'#E8FF47',
-    exercises:[
-      {name:'Smith Machine Bench Press',    sets:'4',reps:'6-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-bench-press'},
-      {name:'Smith Machine Overhead Press', sets:'3',reps:'8-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-shoulder-press'},
-      {name:'Smith Machine Incline Press',  sets:'3',reps:'8-12',      usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-incline-bench-press'},
-      {name:'Cable Straight-Bar Pushdown',  sets:'3',reps:'10-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-push-down'},
-      {name:'Smith Machine Shrugs',         sets:'3',reps:'12-15',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-shrug'},
-      {name:'Cable Crunch',                  sets:'3',reps:'12-15',     usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
-    ]
-  },
-  {
-    day:'Wednesday', label:'LEGS', subtitle:'Quads · Hamstrings · Glutes · Core', accent:'#FF6B47',
-    exercises:[
-      {name:'Smith Machine Back Squat',        sets:'4',reps:'6-10',      usesBar:true,  link:'https://www.fitnessai.com/exercise/squat'},
-      {name:'Smith Machine Romanian Deadlift', sets:'3',reps:'10-12',     usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-romanian-deadlift'},
-      {name:'Smith Machine Reverse Lunge',     sets:'3',reps:'10 ea. leg',usesBar:true,  link:'https://www.fitnessai.com/exercise/dumbbell-backwards-lunge'},
-      {name:'Smith Machine Calf Raise',        sets:'3',reps:'15-20',     usesBar:true,  link:'https://www.fitnessai.com/exercise/smith-machine-calf-raise'},
-      {name:'Planks',                          sets:'3',reps:'Max hold',  usesBar:false, type:'plank', link:'https://www.fitnessai.com/exercise/plank'},
-    ]
-  },
-  {
-    day:'Friday', label:'PULL', subtitle:'Back · Biceps · Core', accent:'#47CFFF',
-    exercises:[
-      {name:'One-Arm LAT Pulldown',        sets:'3',reps:'10-12 ea.',  usesBar:false, link:'https://www.fitnessai.com/exercise/one-arm-lat-pulldown'},
-      {name:'LAT Pulldown',                sets:'4',reps:'8-12',       usesBar:false, link:'https://www.fitnessai.com/exercise/lat-pulldown'},
-      {name:'Cable Seated Row',            sets:'3',reps:'10-12',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-row-with-lat-bar'},
-      {name:'Cable Straight-Bar Curl',     sets:'3',reps:'10-15',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-curl-with-lat-bar'},
-      {name:'Smith Machine Bent-Over Row', sets:'3',reps:'8-10',       usesBar:true,  link:'https://www.fitnessai.com/exercise/bent-over-row'},
-      {name:'Cable Crunch',                sets:'3',reps:'12-15',      usesBar:false, link:'https://www.fitnessai.com/exercise/cable-seated-crunch'},
-    ]
-  }
+const F='https://www.fitnessai.com/exercise/';
+const Y=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' form');
+// name, sets, reps, sheet weight (includes bar at home), options
+const X=(name,sets,reps,w,o={})=>({name,sets:String(sets),reps,w,usesBar:!!o.bar,link:Y(name),...o});
+const R='10-15';
+const WORKOUT=[
+ {day:'Monday',label:'CHEST',subtitle:'Chest · Shoulders · Core',accent:'#E8FF47',mode:'work',exercises:[
+  X('Bench Press',4,R,110,{bar:1,f:'smith-machine-bench-press'}),
+  X('Incline Press',3,R,90,{bar:1,f:'smith-machine-incline-bench-press'}),
+  X('Cable Chest Fly',3,R,35),
+  X('Machine Shoulder Press',3,R,65),
+  X('Cable Lateral Raise',3,R,15),
+  X('Rope Tricep Pushdown',3,R,45),
+  X('Cable Crunch',3,R,110,{f:'cable-seated-crunch'}),
+  X('Russian Twist',3,R,45)]},
+ {day:'Wednesday',label:'BACK',subtitle:'Back · Biceps · Core',accent:'#47CFFF',mode:'work',exercises:[
+  X('Lat Pulldown',4,R,90,{f:'lat-pulldown'}),
+  X('Seated Cable Row',4,R,100,{f:'cable-row-with-lat-bar'}),
+  X('Single-Arm Cable Row',3,R,55),
+  X('Face Pull',3,R,55),
+  X('Cable Straight-Arm Pulldown',3,R,50),
+  X('Cable Bicep Curl',3,R,50,{f:'cable-curl-with-lat-bar'}),
+  X('Cable Hammer Curl',2,R,40),
+  X('Cable Wood Chop',3,R,45),
+  X('Dead Bug',3,R,null,{body:1})]},
+ {day:'Friday',label:'SHOULDERS',subtitle:'Shoulders · Arms · Core',accent:'#FF6B47',mode:'work',exercises:[
+  X('Overhead Press',4,R,80,{bar:1,f:'smith-machine-shoulder-press'}),
+  X('Close-Grip Press',3,R,60,{bar:1}),
+  X('Cable Lateral Raise',3,R,15),
+  X('Cable Rear-Delt Fly',3,R,15),
+  X('Rope Tricep Pushdown',3,R,45),
+  X('Cable Bicep Curl',3,R,65,{key:'Cable Bicep Curl (Day 3)',f:'cable-curl-with-lat-bar'}),
+  X('Cable Crunch',3,R,110,{f:'cable-seated-crunch'}),
+  X('Russian Twist',3,R,45),
+  X("Knee Raise / Captain's Chair",3,R,null,{body:1,homeName:'Leg Raises'})]},
+ {day:'Sunday',label:'LEGS',subtitle:'Legs · Core',accent:'#B47CFF',mode:'home',exercises:[
+  X('Back Squat',4,'6-10',120,{bar:1,f:'squat'}),
+  X('Romanian Deadlift',3,'10-12',130,{bar:1,f:'dumbbell-romanian-deadlift'}),
+  X('Reverse Lunge',3,'10 ea. leg',60,{bar:1,f:'dumbbell-backwards-lunge'}),
+  X('Calf Raise',3,'15-20',150,{bar:1,f:'smith-machine-calf-raise'}),
+  X('Cable Crunch',3,R,110,{f:'cable-seated-crunch'}),
+  X('Leg Raises',3,R,null,{body:1}),
+  X('Dead Bug',3,'10 ea. side',null,{body:1}),
+  X('Russian Twist',3,'10-15 ea. side',45),
+  X('Plank Hold',3,'30-60 sec',null,{type:'plank',best:60}),
+  X('Side Plank Hold',3,'20-45 sec ea. side',null,{type:'plank',best:45})]}
 ];
 
 // ── Storage ───────────────────────────────────────────────────────────────────
 let weights = {};
 try { weights = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) {}
+
+// One-time load of the paper sheet numbers as home weights
+const firstLoad = !weights['seed-v2'];
+if (firstLoad) {
+  WORKOUT.forEach(d => d.exercises.forEach(e => {
+    if (e.w != null) weights[e.key||e.name] = String(e.w - (e.usesBar ? BAR : 0));
+    if (e.best) for (let i=1;i<=+e.sets;i++) weights[e.name+'-set'+i] = Math.max(e.best, weights[e.name+'-set'+i]||0);
+  }));
+  weights['seed-v2'] = 1;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weights)); } catch(e) {}
+}
 
 let saveTimer = null;
 function scheduleLocalSave() {
@@ -170,16 +188,38 @@ function showStatus(cls, msg, duration) {
   if (duration) setTimeout(() => { el.className = 'save-status saved'; el.textContent = '✓ SAVED'; }, duration);
 }
 
+// The sheet is the source of truth. Read it, keep only edits made here since the last sync, then write back.
+const BASE_KEY = STORAGE_KEY + '-base';
+let base = null;
+try { base = JSON.parse(localStorage.getItem(BASE_KEY)); } catch(e) {}
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+if (!base) { base = {...weights}; store(BASE_KEY, base); }
+
+let queue = Promise.resolve();
 function syncToSheets() {
   if (!API_URL) return;
-  showStatus('syncing','⟳ SYNCING',0);
-  fetch(API_URL, {
-    method:'POST', mode:'no-cors',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({app:'Workout Tracker', data: weights})
-  })
-  .then(() => showStatus('saved','✓ SYNCED',2200))
-  .catch(() => showStatus('error','✗ SYNC FAILED',3000));
+  queue = queue.then(async () => {
+    showStatus('syncing','⟳ SYNCING',0);
+    const res = await (await fetch(API_URL + '?t=' + Date.now())).json();
+    if (res.status !== 'ok') throw new Error(res.message);
+    const sheet = res.data;
+    const merged = {...weights, ...sheet};
+    Object.keys(weights).forEach(k => {
+      if (!sheet['seed-v2'] || String(weights[k]) !== String(base[k])) merged[k] = weights[k];
+    });
+    const changed = Object.keys(merged).some(k => String(merged[k]) !== String(weights[k]));
+    weights = merged;
+    store(STORAGE_KEY, weights);
+    if (changed) { Object.keys(activeTimers).forEach(stopTimer); render(); }
+    const sent = {...weights};
+    if (Object.keys(sent).some(k => String(sent[k]) !== String(sheet[k]))) {
+      const post = await (await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({data: sent})})).json();
+      if (post.status !== 'ok') throw new Error(post.message);
+    }
+    base = sent;
+    store(BASE_KEY, base);
+    showStatus('saved','✓ SYNCED',2200);
+  }).catch(() => showStatus('error','✗ NOT SYNCED',4000));
 }
 
 // ── Timers ────────────────────────────────────────────────────────────────────
@@ -338,6 +378,13 @@ function render() {
     hdr.innerHTML = `<span class="day-name" style="color:${a}">${day.day}</span><span class="day-label">${day.label}</span><span class="day-subtitle">${day.subtitle}</span>`;
     section.appendChild(hdr);
 
+    const modeKey='mode-'+day.day, refreshers=[];
+    const isHome=()=>(weights[modeKey]||day.mode)==='home';
+    const modeBtn=document.createElement('button'); modeBtn.className='timer-btn';
+    const showMode=()=>{modeBtn.textContent=isHome()?'🏠 HOME':'🏢 WORK'; modeBtn.style.color=a;};
+    modeBtn.addEventListener('click',()=>{weights[modeKey]=isHome()?'work':'home'; showMode(); refreshers.forEach(f=>f()); scheduleLocalSave();});
+    showMode(); hdr.appendChild(modeBtn);
+
     // We'll collect between-row elements keyed by exercise index
     // so each card's counter can look up its between-row at click time
     const betweenRows = {};
@@ -371,8 +418,11 @@ function render() {
       // Meta
       const meta = document.createElement('div'); meta.className='ex-meta';
       const setsEl = document.createElement('span'); setsEl.className='sets-badge'; setsEl.style.color=a; setsEl.style.background=a+'18'; setsEl.textContent=ex.sets+' sets';
-      const repsEl = document.createElement('span'); repsEl.className='reps-badge'; repsEl.textContent=ex.reps+' reps';
+      const repsEl = document.createElement('span'); repsEl.className='reps-badge'; repsEl.textContent=ex.type==='plank'?ex.reps:ex.reps+' reps';
       meta.appendChild(setsEl); meta.appendChild(repsEl); card.appendChild(meta);
+
+      if (ex.homeName) refreshers.push(()=>{ const h=isHome(); nameSpan.textContent=h?ex.homeName:ex.name; demoBtn.href=h?Y(ex.homeName):ex.link; });
+      if (ex.homeName) refreshers[refreshers.length-1]();
 
       // ── PLANK ──────────────────────────────────────────────────────────────
       if (ex.type === 'plank') {
@@ -455,44 +505,35 @@ function render() {
         return;
       }
 
-      // ── STANDARD weight exercise ────────────────────────────────────────────
-      const savedVal = weights[ex.name] || '';
-      const plates = parseFloat(savedVal);
-      const hasInitVal = savedVal !== '' && !isNaN(plates);
-      const total = hasInitVal ? plates + (ex.usesBar ? BAR : 0) : null;
-
-      const weightRow = document.createElement('div'); weightRow.className='weight-row';
-      const wLabel = document.createElement('span'); wLabel.className='weight-label'; wLabel.textContent=ex.usesBar?'PLATES':'WEIGHT';
-      const input = document.createElement('input');
-      input.type='number'; input.min='0'; input.step='5'; input.placeholder='--';
-      input.className='weight-input'; input.value=savedVal;
-      if (savedVal!==''){input.style.borderColor=a+'60';input.style.background=a+'12';input.style.color='#fff';}
-      input.addEventListener('focus',()=>{input.style.borderColor=a;input.style.background=a+'20';input.style.color='#fff';});
-      input.addEventListener('blur',()=>{
-        const v=input.value;
-        input.style.borderColor=v!==''?a+'60':'rgba(255,255,255,0.1)';
-        input.style.background=v!==''?a+'12':'rgba(255,255,255,0.04)';
-        input.style.color=v!==''?'#fff':'#555';
-      });
-
-      const totalEl = document.createElement('span');
-      if (total!==null){totalEl.className='total-badge';totalEl.style.color=a;totalEl.style.background=a+'18';totalEl.textContent=total+' lbs';}
-      else{totalEl.className='total-dash';totalEl.textContent='--';}
-
-      input.addEventListener('input',()=>{
-        const v=input.value; weights[ex.name]=v; scheduleLocalSave();
-        const p=parseFloat(v); const hasVal=v!==''&&!isNaN(p);
-        const t=hasVal?p+(ex.usesBar?BAR:0):null;
-        if(t!==null){totalEl.className='total-badge';totalEl.style.color=a;totalEl.style.background=a+'18';totalEl.textContent=t+' lbs';}
-        else{totalEl.className='total-dash';totalEl.style.color='';totalEl.style.background='';totalEl.textContent='--';}
-      });
-
-      weightRow.appendChild(wLabel); weightRow.appendChild(input); card.appendChild(weightRow);
-
-      const totalRow = document.createElement('div'); totalRow.className='weight-row'; totalRow.style.marginBottom='10px';
-      const totalLbl = document.createElement('span'); totalLbl.className='total-label';
-      totalLbl.textContent=ex.usesBar?'Total Weight (inc. bar):':'Total Weight:';
-      totalRow.appendChild(totalLbl); totalRow.appendChild(totalEl); card.appendChild(totalRow);
+      // ── STANDARD exercise ──
+      if (!ex.body) {
+        const base=ex.key||ex.name;
+        const key=()=>isHome()?base:base+'@work';
+        const addBar=()=>isHome()&&ex.usesBar?BAR:0;
+        const weightRow=document.createElement('div'); weightRow.className='weight-row';
+        const wLabel=document.createElement('span'); wLabel.className='weight-label';
+        const input=document.createElement('input');
+        input.type='number'; input.min='0'; input.step='5'; input.placeholder='--'; input.className='weight-input';
+        const totalRow=document.createElement('div'); totalRow.className='weight-row'; totalRow.style.marginBottom='10px';
+        const totalLbl=document.createElement('span'); totalLbl.className='total-label';
+        const totalEl=document.createElement('span');
+        const paint=()=>{
+          const v=input.value, p=parseFloat(v), has=v!==''&&!isNaN(p);
+          input.style.borderColor=has?a+'60':''; input.style.background=has?a+'12':''; input.style.color=has?'#fff':'';
+          totalEl.className=has?'total-badge':'total-dash';
+          totalEl.style.color=has?a:''; totalEl.style.background=has?a+'18':'';
+          totalEl.textContent=has?(p+addBar())+' lbs':'--';
+        };
+        const load=()=>{
+          input.value=weights[key()]??'';
+          wLabel.textContent=addBar()?'PLATES':'WEIGHT';
+          totalLbl.textContent=addBar()?'Total Weight (inc. bar):':'Total Weight:';
+          paint();
+        };
+        input.addEventListener('input',()=>{weights[key()]=input.value; paint(); scheduleLocalSave();});
+        refreshers.push(load); load();
+        weightRow.append(wLabel,input); totalRow.append(totalLbl,totalEl); card.append(weightRow,totalRow);
+      }
 
       const timerRow = document.createElement('div'); timerRow.className='timer-row';
       const {counterBtn, setTimerBtn} = makeSetCounter(totalSets, setRest, setTimerKey, a, section, isLast, getBetweenEl);
@@ -513,6 +554,8 @@ function render() {
 }
 
 render();
+syncToSheets();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncToSheets(); });
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));

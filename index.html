@@ -13,7 +13,7 @@
   <title>Workout Tracker</title>
   <script>
     // ── EDIT THIS LINE with your Google Apps Script Web App URL ──
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx4Czfs191tOLkg21Wyu1XL7nzCznjyBYT9wNIMywXzp_iVwmDAVyP95K5S6ON-07GR/exec';
+    const API_URL = 'vhttps://script.google.com/macros/s/AKfycbx4Czfs191tOLkg21Wyu1XL7nzCznjyBYT9wNIMywXzp_iVwmDAVyP95K5S6ON-07GR/exec';
 
     const manifest = {
       name: "Workout Tracker", short_name: "Workout Tracker", description: "Workout Tracker",
@@ -168,6 +168,9 @@ if (firstLoad) {
   weights['seed-v2'] = 1;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weights)); } catch(e) {}
 }
+
+// Lifts done with dumbbells at work, with the name shown there
+const DB = {'Bench Press':'Dumbbell Bench Press','Incline Press':'Dumbbell Incline Press','Machine Shoulder Press':'Dumbbell Shoulder Press','Cable Lateral Raise':'Dumbbell Lateral Raise','Overhead Press':'Dumbbell Overhead Press','Close-Grip Press':'Dumbbell Close-Grip Press','Cable Rear-Delt Fly':'Dumbbell Rear-Delt Fly','Cable Bicep Curl':'Dumbbell Bicep Curl','Cable Hammer Curl':'Dumbbell Hammer Curl'};
 
 let saveTimer = null;
 function scheduleLocalSave() {
@@ -528,6 +531,10 @@ function render() {
           input.value=weights[key()]??'';
           wLabel.textContent=addBar()?'PLATES':'WEIGHT';
           totalLbl.textContent=addBar()?'Total Weight (inc. bar):':'Total Weight:';
+          const db=!isHome()&&DB[ex.name];
+          if(db){wLabel.textContent='PER HAND'; totalLbl.textContent='Dumbbell Weight (per hand):';}
+          nameSpan.textContent=db||(isHome()&&ex.homeName)||ex.name;
+          demoBtn.href=db?Y(db):(isHome()&&ex.homeName)?Y(ex.homeName):ex.link;
           paint();
         };
         input.addEventListener('input',()=>{weights[key()]=input.value; paint(); scheduleLocalSave();});
